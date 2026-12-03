@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>師生鬥智：泳池追逐戰</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1622;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden}
+.s{position:absolute;inset:0;padding:128px;background:#F6F1E7;color:#12263A;display:none;flex-direction:column;gap:32px}
+.s.on{display:flex}.dark{background:#12263A;color:#F6F1E7}
+h1{font-size:144px;font-weight:900;margin:0;line-height:1.1}h2{font-size:72px;font-weight:900;margin:0;line-height:1.1}h3{font-size:44px;margin:0 0 12px}
+p,li{font-size:40px;line-height:1.5;margin:0}ul{margin:0;padding-left:48px}
+.sub{font-size:48px;color:#1F9E9B}.small{font-size:32px;opacity:.8}
+.row{display:flex;gap:64px;align-items:center}.cards{display:flex;gap:32px}
+.card{flex:1;background:#fff;border-radius:24px;padding:40px;border-top:12px solid #1F9E9B;color:#12263A}.card p{font-size:36px}.card.o{border-top-color:#E8743B}
+.num{font-size:200px;font-weight:900;line-height:1;color:#E8743B}
+.box{background:#fff;border-left:12px solid #E8743B;border-radius:16px;padding:32px 40px;color:#12263A}
+table{width:100%;border-collapse:collapse;font-size:40px}th{background:#12263A;color:#F6F1E7;text-align:left;padding:16px 24px}td{padding:16px 24px;border-bottom:2px solid #D9D2C3}
+#pg{position:absolute;right:48px;bottom:32px;font-size:28px;opacity:.6;color:#888}
+</style></head><body>
+<div id="stage">
+<section class="s dark"><h1>師生鬥智</h1><p class="sub">泳池追逐戰：老師要跑多快才抓得到學生？</p><p class="small">第 61 屆全國中小學科展　數學科　國中組　花蓮縣立宜昌國中</p></section>
+<section class="s"><h2>這是什麼遊戲？</h2><div class="row"><svg viewBox="0 0 400 400" width="400" height="400"><rect x="20" y="20" width="360" height="360" fill="#BFE6EA" stroke="#12263A" stroke-width="8"/><circle cx="200" cy="200" r="16" fill="#E8743B"/><circle cx="20" cy="20" r="18" fill="#12263A"/><text x="226" y="216" font-size="36" fill="#12263A">學生</text><text x="48" y="66" font-size="36" fill="#12263A">老師</text></svg><ul><li>學生在方形泳池正中央，老師在池邊</li><li>學生想游上岸逃走，老師只能沿著池邊跑</li><li>老師先跑到學生上岸的地方，老師就贏</li></ul></div><div class="box"><p>問題：老師要比學生快幾倍（n 倍），才一定抓得到？這個倍數叫「勝負決定速率」。</p></div></section>
+<section class="s"><h2>雙方的招式</h2><div class="cards"><div class="card o"><h3>舊問題</h3><p>學生走階梯形路線，老師一直追最近的上岸點，就會來回跑，永遠追不到。</p></div><div class="card"><h3>老師的新招</h3><p>心裡畫一個小方框，邊長是池邊的 1/n。學生在框裡，老師可以回頭；學生跑出框外，老師就一路往前、不回頭。</p></div><div class="card o"><h3>學生的招</h3><p>假動作：先往一邊動一點點，騙老師往錯的方向跑，再轉身游向另一邊。</p></div></div></section>
+<section class="s"><h2>標準路徑：老師要快約 5.8 倍</h2><p class="num">n ≈ 5.83</p><p>學生站在小方框角落，用假動作逼老師繞遠路。讓「老師能跑的路」剛好等於「老師要跑的路」，就算出 n = 3 + 2√2。</p><div class="box"><p>賽局論：老師先想「學生會怎麼讓我最吃虧」，再挑最吃虧時跑得最短的方向。</p></div></section>
+<section class="s dark"><h2>斜著游，學生再占一點便宜</h2><p class="num">n ≈ 5.9</p><p>學生不再直直游向岸邊，改成斜著游。電腦算出：老師只要快過約 5.9 倍，學生就逃不掉。</p><div class="box"><p>老師或學生站在其他位置，算出的倍數都比這個小，所以這是學生最好的走法。</p></div></section>
+<section class="s"><h2>換成別的形狀呢？</h2><table><tr><th>泳池形狀</th><th>老師要快幾倍</th></tr><tr><td>正三角形</td><td>約 7.69</td></tr><tr><td>正方形</td><td>約 5.9</td></tr><tr><td>正五邊形</td><td>約 5.22</td></tr><tr><td>正六邊形</td><td>約 4.96</td></tr><tr><td>圓形</td><td>約 4.14（只算最簡單的走法）</td></tr></table><p>邊越多，泳池越像圓形，老師越容易追上，需要的倍數越小。</p></section>
+<section class="s dark"><h2>我們學到什麼</h2><div class="cards"><div class="card"><h3>1</h3><p>聰明的老師心中畫圈，聰明的學生用假動作。</p></div><div class="card o"><h3>2</h3><p>正方形泳池：老師要快過約 5.9 倍才一定抓得到。</p></div><div class="card"><h3>3</h3><p>形狀邊越多，需要的倍數越小。</p></div></div><p class="small">還沒解決：更多形狀的最佳走法，以及老師用更聰明策略的情況。</p></section>
+<div id="pg"></div></div>
+<script>
+const S=[...document.querySelectorAll('.s')],st=document.getElementById('stage'),pg=document.getElementById('pg');let i=0;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k==i));pg.textContent=(i+1)+' / '+S.length;location.hash=i+1}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))show(i-1)});
+addEventListener('click',e=>show(e.clientX<innerWidth/3?i-1:i+1));
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){show(d<0?i+1:i-1);e.preventDefault()}});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
